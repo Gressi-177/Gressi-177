@@ -10,7 +10,7 @@ W = 900
 X = 24
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
-# 5x7 bitmap glyphs, only the letters the name needs
+# 5x7 bitmap glyphs
 GLYPHS = {
     "D": ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
     "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
@@ -18,6 +18,7 @@ GLYPHS = {
     "N": ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
     "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
     "R": ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+    "V": ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
 }
 
 
@@ -54,14 +55,14 @@ def header():
     parts.append(name)
     y += 16 + 7 * 11 + 34
     stack = {
-        "frontend": "React, Next.js, TypeScript",
-        "backend": "Node.js, NestJS, PostgreSQL, MongoDB",
-        "tooling": "Docker, Git",
+        "ai / mcp": "Stagecraft, Orca-Flow, SQLite FTS5, Claude Code & Codex",
+        "frontend": "React 19, Next.js 15, TypeScript, Three.js, WASM Audio",
+        "systems": "Node.js, PostgreSQL, Python asyncio, Swift 6 Spatial AR",
     }
     script = [
-        ("whoami", [[("Doan Tran", GREEN), (" - Fullstack Developer", FG)]]),
+        ("whoami", [[("Doan Tran (@trvdo)", GREEN), (" — AI-Native Product & Tooling Engineer", FG)]]),
         ("cat stack", [[(k.ljust(10), DIM), (v, BLUE)] for k, v in stack.items()]),
-        ("cat status", [[("Open to fullstack roles", GREEN), (" - Vietnam (UTC+7)", FG)]]),
+        ("cat status", [[("Open to Founding & AI Product roles", GREEN), (" — Global Remote (UTC+7)", FG)]]),
     ]
     for cmd, rows in script:
         line, t = command(X, y, cmd, t + 0.5)
@@ -73,8 +74,12 @@ def header():
     parts.append(command(X, y, "", t + 0.4)[0])
     parts.append(cursor(X + prompt_width(), y, t + 0.4))
     h = y + 30
-    label = "Doan Tran, fullstack developer in Vietnam. " + ". ".join(f"{k}: {v}" for k, v in stack.items()) + ". Open to fullstack roles."
-    return svg(W, h, GLOW + window(W, h, "doan@vietnam: ~ - zsh", "".join(parts)), label)
+    label = (
+        "Doan Tran (@trvdo), AI-Native Product & Tooling Engineer in Vietnam. "
+        + ". ".join(f"{k}: {v}" for k, v in stack.items())
+        + ". Open to Founding & AI Product roles."
+    )
+    return svg(W, h, GLOW + window(W, h, "trvdo@da-nang: ~ - zsh", "".join(parts)), label)
 
 
 def heading(cmd, comment):
@@ -87,8 +92,7 @@ def heading(cmd, comment):
     return svg(W, h, body, f"{comment}: $ {cmd}")
 
 
-HEADINGS = {
-}
+HEADINGS = {}
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

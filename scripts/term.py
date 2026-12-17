@@ -14,7 +14,7 @@ LH = 24  # line height
 BG, BAR, BORDER = "#0d1117", "#161b22", "#30363d"
 FG, DIM = "#c9d1d9", "#8b949e"
 GREEN, BLUE, YELLOW, RED = "#3fb950", "#58a6ff", "#d29922", "#f85149"
-PROMPT = [("doan", GREEN), ("@", DIM), ("vietnam", BLUE), (":", DIM), ("~", YELLOW), ("$ ", FG)]
+PROMPT = [("trvdo", GREEN), ("@", DIM), ("da-nang", BLUE), (":", DIM), ("~", YELLOW), ("$ ", FG)]
 
 _ids = count()
 
