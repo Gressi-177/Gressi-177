@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://trvdo.vercel.app">Portfolio &amp; Notes</a> &middot;
-  <a href="https://x.com/trvdo">X (@trvdo)</a> &middot;
-  <a href="https://linkedin.com/in/trvdo">LinkedIn</a> &middot;
+  <a href="https://trvdo.vercel.app/resume">1-Page PDF Resume</a> &middot;
+  <a href="https://trvdo.vercel.app/llms.txt">llms.txt</a> &middot;
   <a href="mailto:doantv.dev@gmail.com">doantv.dev@gmail.com</a>
 </p>
